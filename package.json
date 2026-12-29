@@ -1,0 +1,12 @@
+{
+  "name": "biolabs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check public/app.js && node --check public/motion.js && node test.mjs",
+    "deploy": "cf deploy ./public"
+  },
+  "devDependencies": {
+    "cf": "1.4.0"
+  }
+}

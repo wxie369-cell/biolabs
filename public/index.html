@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c1c">
+<title>Bio Labs｜生技青年創業孵化平台</title>
+<meta name="description" content="從三天創業營走進十週實作。探索企業實戰組與創業驗證組，看看每週的任務、專案示例，以及第一期試辦的參與方式。">
+<meta property="og:title" content="Bio Labs｜生技青年創業孵化平台">
+<meta property="og:description" content="與跨域夥伴組隊，在業師陪伴下完成一份生技作品。探索十週雙軌培育計畫。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="cell.webp" as="image">
+<link rel="preload" href="fonts/TC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="app.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#intro">跳至主要內容</a>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"/></filter>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.4 7.6-2.9 5.9-5.9 2.9 2.9-5.9z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h4a1 1 0 0 1 1 1v11M9 7h.4m3 0h.4M9 11h.4m3 0h.4M9 15h.4m3 0h.4M10 21v-2h1v2"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5.8 13.5C8.8 6.3 14 2.3 21.4 2.6c.3 7.4-3.7 12.6-10.9 15.6zM8 9l-3.6.4-2.6 4.1 4.8.8M15 16l-.4 3.6-4.1 2.6-.8-4.8M6 18c0 1.7-1.5 2.6-3.5 3 0-1.9 1-3.7 2-3.9"/><circle cx="15.3" cy="8.7" r="2.2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 32 32"><rect x="4" y="6.6" width="24" height="22" rx="4"/><path d="M10 3.8v6M22 3.8v6M4 13.6h24M10 19h1m4.5 0h1m4.5 0h1m-12 5h1m4.5 0h1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.3"/><path d="M16 8v8l5.6 3.1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 32 32"><circle cx="13" cy="10.5" r="5.2"/><path d="M3.4 27v-2.3a6 6 0 0 1 6-6h7.2a6 6 0 0 1 6 6V27M22 5.6a5.2 5.2 0 0 1 0 10M25 19a5.8 5.8 0 0 1 3.8 5.5V27"/></symbol>
+  <symbol id="i-team" viewBox="0 0 32 32"><path d="M16 11.5v5M8.2 21l7.8-4.5 7.8 4.5"/><rect x="11.7" y="3" width="8.6" height="8.6" rx="2.2"/><rect x="3.5" y="20.5" width="8.6" height="8.6" rx="2.2"/><rect x="19.9" y="20.5" width="8.6" height="8.6" rx="2.2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6.5-2.5-10-1v14c3.5-1.5 7-1 10 1 3-2 6.5-2.5 10-1V5c-3.5-1.5-7-1-10 1Zm0 0v14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ </defs>
+</svg>
+<header class="mast">
+ <div class="frame topbar">
+  <a class="brand" href="#intro" aria-label="Bio Labs 首頁"><img src="mark.svg" width="44" height="44" alt="">Bio Labs</a>
+  <nav id="nav" aria-label="主選單">
+   <a class="active" href="#intro">計畫首頁</a><a href="#tracks">雙軌培育</a><a href="#weeks">十週旅程</a><a href="#topics">專案題庫</a><a href="#faq">常見問題</a>
+  </nav>
+  <div class="actions">
+   <button class="play" type="button" aria-label="暫停動態" title="暫停動態"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-glyph"><rect x="6" y="5" width="4" height="14" rx="1.35"/><rect x="14" y="5" width="4" height="14" rx="1.35"/></g><path class="play-glyph" d="M6.5 5q0-2 1.7-1l12 7q1.7 1 0 2l-12 7q-1.7 1-1.7-1Z"/></svg></button>
+   <button class="btn join" data-open="plan">參與計畫<svg class="ico"><use href="#i-open"/></svg></button>
+   <button id="nav-toggle" aria-label="開啟導覽" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<main>
+<section id="intro" class="hero" aria-labelledby="hero-title">
+ <div class="sky" aria-hidden="true"><div class="sky-core"></div><div class="sky-mist"></div>
+  <div class="sat sat-1"></div><div class="sat sat-2"></div><div class="sat sat-3"></div><div class="sat sat-4"></div>
+ </div>
+ <canvas id="drift" aria-hidden="true"></canvas>
+ <div class="frame stage">
+  <div class="hero-main">
+   <div class="intro-copy">
+    <div class="eyebrow"><span>BIOTECH YOUTH INCUBATOR</span></div>
+    <h1 id="hero-title">生技青年<br><span>創業孵化平台</span></h1>
+    <p>從三天創業營，走向十週的企業實戰與創業驗證。<br class="desktop">與跨域夥伴組隊，在業師陪伴下把構想做成作品。</p>
+    <div class="hero-links">
+     <a class="btn primary attract" href="#tracks">探索培育計畫<svg class="ico"><use href="#i-arrow"/></svg></a>
+     <button class="btn glass" data-open="quiz"><svg class="ico"><use href="#i-compass"/></svg>我適合哪一組？</button>
+    </div>
+   </div>
+   <div class="specimen" role="group" aria-label="點選細胞旁的標籤，查看各組介紹">
+    <div class="art-layer" aria-hidden="true">
+     <svg class="orbit back" viewBox="0 0 600 600"><ellipse cx="300" cy="300" rx="353" ry="151" transform="rotate(-27 300 300)"/><ellipse class="dashes" cx="300" cy="300" rx="339" ry="292" transform="rotate(43 300 300)"/></svg>
+     <div class="cell"><img width="1254" height="1254" src="cell.webp" alt="" fetchpriority="high"></div>
+     <svg class="orbit front" viewBox="0 0 600 600"><defs><linearGradient id="rim" x1="0%" x2="100%"><stop stop-color="#33feea" stop-opacity=".67"/><stop offset=".45" stop-color="#dbedff" stop-opacity=".35"/><stop offset="1" stop-color="#b497ff" stop-opacity=".74"/></linearGradient></defs><path d="M-53 300a353 151 0 0 0 706 0" stroke="url(#rim)" transform="rotate(-27 300 300)"/></svg>
+     <span class="orbiter"></span><span class="orbiter"></span>
+    </div>
+    <button class="marker mark-a" data-open="track0"><i class="leader"></i><svg class="ico"><use href="#i-building"/></svg>企業實戰<svg class="ico tiny"><use href="#i-open"/></svg></button>
+    <button class="marker mark-b" data-open="track1"><i class="leader"></i><svg class="ico"><use href="#i-rocket"/></svg>創業驗證<svg class="ico tiny"><use href="#i-open"/></svg></button>
+   </div>
+  </div>
+  <div class="stats" role="group" aria-label="第一期試辦規劃">
+   <div><svg class="ico"><use href="#i-calendar"/></svg><div><strong>10 <span>週</span></strong><small>培育週期</small></div></div>
+   <div><svg class="ico"><use href="#i-clock"/></svg><div><strong>4 <span>小時</span></strong><small>每週投入</small></div></div>
+   <div><svg class="ico"><use href="#i-users"/></svg><div><strong>20 <span>人</span></strong><small>預計招募</small></div></div>
+   <div><svg class="ico"><use href="#i-team"/></svg><div><strong>4 <span>組</span></strong><small>跨域團隊</small></div></div>
+  </div>
+  <a class="scroll" href="#tracks" aria-label="向下探索雙軌培育"><span></span>SCROLL</a>
+ </div>
+</section>
+<section id="tracks" class="section frame" aria-labelledby="tracks-title">
+ <div class="eyebrow">PROGRAM TRACKS</div>
+ <div class="section-top"><h2 id="tracks-title">雙軌培育</h2><button class="link" data-open="quiz"><svg class="ico"><use href="#i-compass"/></svg>找出適合我的組別<svg class="ico"><use href="#i-arrow"/></svg></button></div>
+ <p class="lead">每五人一隊，每兩週與固定業師討論一次。兩組共修基礎課程，再各自完成專案。</p>
+ <div class="tracks">
+  <article class="track panel spot" data-id="0">
+   <div class="diagram" aria-hidden="true"></div>
+   <div class="tag">TRACK &nbsp; A</div><h3>企業實戰組</h3>
+   <p>想了解生技公司的工作？從企業正在考慮的決策出發，訪談使用者，找出問題卡在哪一步。</p>
+   <div class="yields"><span>期末作品</span>決策報告、公開作品摘要</div>
+   <button class="link" data-open="track0">認識企業實戰組<svg class="ico"><use href="#i-arrow"/></svg></button>
+  </article>
+  <article class="track panel spot violet" data-id="1">
+   <div class="diagram" aria-hidden="true"></div>
+   <div class="tag">TRACK &nbsp; B</div><h3>創業驗證組</h3>
+   <p>手上有研究成果或創業點子？先釐清誰會用、誰付費，再用訪談和原型判斷值不值得繼續。</p>
+   <div class="yields"><span>期末作品</span>驗證紀錄、未來 90 天計畫</div>
+   <button class="link" data-open="track1">認識創業驗證組<svg class="ico"><use href="#i-arrow"/></svg></button>
+  </article>
+ </div>
+</section>
+<section id="weeks" class="section tint" aria-labelledby="weeks-title">
+ <div class="frame">
+  <div class="eyebrow">TEN-WEEK JOURNEY</div>
+  <div class="section-top"><h2 id="weeks-title">十週旅程</h2><div class="switch gooey" id="week-track" role="group" aria-label="切換培育組別"><div class="blob" aria-hidden="true"><i></i><i></i></div><button aria-pressed="true" data-track="0">企業實戰</button><button aria-pressed="false" data-track="1">創業驗證</button></div></div>
+  <p class="lead">選擇週次，看看團隊要完成的任務和業師會問的問題。</p>
+  <div id="week-route" role="group" aria-label="選擇週次"></div>
+  <article id="week-item" class="panel" aria-live="polite" aria-atomic="true"></article>
+  <div class="endline"><p>結業後第 30、90 天，預計回訪團隊進展與後續合作。</p><button class="link" data-open="course"><svg class="ico"><use href="#i-book"/></svg>看課程與選修許願<svg class="ico"><use href="#i-open"/></svg></button></div>
+ </div>
+</section>
+<section id="topics" class="section" aria-labelledby="topics-title">
+ <div class="frame">
+  <div class="eyebrow">PROJECT LIBRARY</div>
+  <div class="section-top"><h2 id="topics-title">專案題庫</h2>
+   <div class="switch" id="filters" role="group" aria-label="專案篩選"><button data-type="all" aria-pressed="true">全部</button><button data-type="0" aria-pressed="false">企業實戰</button><button data-type="1" aria-pressed="false">創業驗證</button></div>
+  </div>
+  <p class="lead">以下是試辦題目示例。選一題看怎麼開始，也可以用自己的題目準備參與。</p>
+ </div>
+ <div class="ticker"><button id="marquee" aria-label="暫停領域跑馬燈" aria-pressed="false"><span></span></button></div>
+ <div class="frame"><div id="topic-list" aria-live="polite" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+ <div class="topic-foot"><button class="link" data-open="company">我想提供企業題目<svg class="ico"><use href="#i-open"/></svg></button><button class="link" data-open="score">我的創業構想準備好了嗎？<svg class="ico"><use href="#i-open"/></svg></button></div></div>
+</section>
+<section class="section frame faq" id="faq" aria-labelledby="faq-title">
+ <div><div class="eyebrow">FAQ</div><h2 id="faq-title">常見問題</h2></div>
+ <div class="answers">
+  <details open><summary>第一期什麼時候可以報名？</summary><p>第一期仍在籌備，預計招募 20 人。題目、業師與經費確認後，才會公布日期、費用及正式申請方式。現在可先用「參與計畫」整理一份準備單。</p></details>
+  <details><summary>沒參加過生技創業營，也能加入嗎？</summary><p>可以。計畫面向大專生、研究生與早期團隊，也歡迎商管、工程和設計背景。未參加營隊的人可先準備一份問題分析或練習作品，說明自己能貢獻什麼。</p></details>
+  <details><summary>每週要預留多少時間？可以轉組嗎？</summary><p>十週預計共 40 小時，包含 20 小時共同活動與約 20 小時自主實作。建議每週預留 4 小時。第 2 週可提出轉組，由雙方確認人力與交接後再核定。</p></details>
+  <details><summary>做完企業專案就能獲得實習機會嗎？</summary><p>專案和實習分開辦理。若有職缺，企業會另列工作內容、時數、待遇和甄選流程。履歷只在本人同意後轉交，面試與錄取由企業決定。</p></details>
+  <details><summary>創業組一定要成立公司或募資嗎？</summary><p>不用。團隊可以根據證據決定繼續、轉向或結案。若希望接觸外部夥伴，會先經評估，取得團隊同意後才分享摘要，無法保證投資。</p></details>
+  <details><summary>企業和業師可以怎麼參與？</summary><p>企業可以提供一個能用公開資料研究的決策問題，安排開題、期中及結案討論。業師可固定陪伴一隊，或依專長擔任單次顧問。</p><button class="link" data-open="company">整理企業出題單<svg class="ico"><use href="#i-arrow"/></svg></button><button class="link" data-open="mentor">準備業師合作單<svg class="ico"><use href="#i-arrow"/></svg></button></details>
+ </div>
+</section>
+<section class="closing" aria-labelledby="join-title">
+ <div class="frame">
+  <div class="status"><i></i>第一期試辦籌備中</div>
+  <h2 id="join-title">你想解決哪個生技問題？</h2>
+  <p>從一個問題開始，為自己、團隊或企業整理參與計畫。</p>
+  <button class="btn primary attract" data-open="plan">準備參與計畫<svg class="ico"><use href="#i-open"/></svg></button>
+ </div>
+</section>
+</main>
+<footer class="frame">
+ <a class="brand" href="#intro" aria-label="Bio Labs 首頁"><img src="mark.svg" alt="" width="40" height="40">Bio Labs</a>
+ <small>生技青年人才培育與創業孵化平台<br>獨立籌備計畫，公開題目均為示例。</small>
+ <button class="link" data-open="privacy">資料使用說明</button><a class="back-up" href="#intro" aria-label="回到首頁"><svg class="ico"><use href="#i-arrow"/></svg></a>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><button class="close" aria-label="關閉視窗" type="button"><svg class="ico"><use href="#i-cross"/></svg></button><div id="dialog-body"></div></dialog>
+</body>
+</html>
