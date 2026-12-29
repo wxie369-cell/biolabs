@@ -1,5 +1,7 @@
 # Bio Labs ｜ 生技青年創業孵化平台
 
+[開啟正式網站](https://biolabs.laoshu.workers.dev/)
+
 繁體中文的十週雙軌計畫介紹站。第一期處於籌備階段，題庫為示例。這個版本不受理正式申請。準備單、課程選擇與構想自評只存在當頁記憶體，訪客可自行下載文字檔。只有動畫偏好會寫入 localStorage。
 
 ## 編輯與測試
@@ -9,11 +11,11 @@
 - `public/app.js` 內的 routes、goals、courses 及 formDefs 管理十週任務、選組、課程與準備單。
 - `public/topics.json` 每筆依序為組別編號（企業 0、創業 1）、領域、題目、追問、起步方法、預計作品。
 - `public/site.css` 管理主色、版面、玻璃效果與 CSS 動畫，`public/motion.js` 管理粒子、指標回饋與動態開關。
-- 執行 `npm run check` 驗證語法、錨點和題庫。使用 Node.js 22 或更新版本。網站本身無需打包。
+- 執行 `npm run check` 驗證語法、錨點和題庫。使用 Node.js 22 或更新版本。可直接預覽 public 目錄。正式部署前，build.mjs 將首頁樣式、標誌與程式放進同一份 HTML，並為兩段腳本產生內容安全政策雜湊。
 
 ## Cloudflare Workers
 
-對應儲存庫為 [wxie369-cell/biolabs](https://github.com/wxie369-cell/biolabs)。Cloudflare Workers Builds 使用 main 為正式分支，根目錄為 /。建置指令為 `npm run check`，部署指令為 `npm run deploy`。執行 `pnpm install --frozen-lockfile` 後可用 `pnpm exec cf deploy ./public --dry-run` 做本機驗證。只部署 public 內容。CLI 和 Worker 名稱分別由 package.json 和 cloudflare.config.ts 指定。
+對應儲存庫為 [wxie369-cell/biolabs](https://github.com/wxie369-cell/biolabs)。Cloudflare Workers Builds 使用 main 為正式分支，根目錄為 /。建置指令為 `npm run check`，部署指令為 `npm run deploy`。執行 `pnpm install --frozen-lockfile` 後可用 `node build.mjs && pnpm exec cf deploy ./dist --dry-run` 做本機驗證。只部署產生的 dist 網站內容。CLI 和 Worker 名稱分別由 package.json 和 cloudflare.config.ts 指定。
 
 ## 動態設定
 

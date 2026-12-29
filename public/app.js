@@ -111,9 +111,15 @@ async function loadTopics(){
   const local = $('#embedded-topics');
   if(local) topics = JSON.parse(local.textContent);
   else {
-   const res=await fetch('topics.json',{signal:AbortSignal.timeout(10000)});
-   if(!res.ok)throw Error();
-   topics=await res.json();
+   try {
+    const res=await fetch('topics.json',{signal:AbortSignal.timeout(4000)});
+    if(!res.ok)throw Error();
+    topics=await res.json();
+   } catch (err) {
+    const fallback=$('#fallback-topics');
+    if(!fallback)throw err;
+    topics=JSON.parse(fallback.textContent);
+   }
   }
   if(!Array.isArray(topics)||!topics.every(row=>Array.isArray(row)&&[0,1].includes(row[0])&&row.length===6))throw Error();
   list();
@@ -203,7 +209,17 @@ function plan(role=0,preset=null,topic=''){
  const fields=all('#form-fields textarea,#form-fields select');
  fields.forEach((el,i)=>el.oninput=()=>{values[i]=el.value;$('.msg').textContent=''});
  const makeText=()=>['Bio Labs ｜ '+def[1]+'（個人草稿，未送出）','',...fields.map((el,i)=>def[i+2][0]+'\n'+(el.value.trim()||'〔待補〕')+'\n'),'生技青年創業孵化平台 ｜ 第一期試辦籌備中'].join('\n');
- $('[data-save]').onclick=()=>{save(def[1],makeText());$('.msg').textContent='已產生文字檔，請在下載項目中查看。'};
+ const preview=document.createElement('details');
+ preview.className='form-export';
+ preview.innerHTML='<summary>預覽準備單</summary><textarea readonly aria-label="準備單全文"></textarea>';
+ const showPreview=()=>{$('textarea',preview).value=makeText()};
+ preview.addEventListener('toggle',showPreview);
+ $('#form-fields').addEventListener('input',showPreview);
+ body.append(preview);
+ $('[data-save]').onclick=()=>{
+  save(def[1],makeText());
+  $('.msg').textContent='已產生文字檔。若瀏覽器未開始下載，也可展開預覽並複製。';
+ };
  $('[data-copy]').onclick=async()=>{
   const msg=$('.msg');
   try{await navigator.clipboard.writeText(makeText());msg.textContent='已複製到剪貼簿。'}

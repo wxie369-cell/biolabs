@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node --check public/app.js && node --check public/motion.js && node test.mjs",
-    "deploy": "cf deploy ./public"
+    "deploy": "node build.mjs && cf deploy ./dist"
   },
   "devDependencies": {
     "cf": "1.4.0"

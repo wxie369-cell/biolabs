@@ -2,6 +2,7 @@
 node_modules/
 .wrangler/
 .cloudflare/
+dist/
 .env
 .env.*
 .dev.vars*

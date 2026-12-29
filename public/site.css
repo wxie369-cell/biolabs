@@ -346,3 +346,20 @@ input[type=range]{width:100%;margin:0;accent-color:var(--tone);cursor:pointer}
 #dialog-title:focus{outline:0}
 .marker>*{pointer-events:none}
 
+
+/* Keep the entire overview visible on short laptop displays. */
+@media (min-width:961px) and (max-height:755px){
+ :root{--head:74px}
+ .hero{--height:clamp(654px,100svh,755px)}
+ .hero-main{padding-block:27px 35px}
+ .stats{padding-block:20px}
+ .scroll{height:54px}
+ h1{font-size:clamp(62px,min(5.94vw,10svh),78px);margin:17px 0 20px}
+ .hero-links{margin-top:27px}
+ .intro-copy p{font-size:clamp(16px,1.3vw,18px)}
+}
+@media (max-width:740px){.intro-copy p{text-wrap:pretty}}
+.form-export{margin-top:18px}
+.form-export summary{font-size:15px;padding:13px 0}
+.form-export textarea{height:11em;font-size:15px}
+
