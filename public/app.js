@@ -1,5 +1,58 @@
-'use strict';
-(() => {
+export {formDefs, sheetText, textFile, bindDownload};
+
+const formDefs=[
+ ['學員','學員準備單',['希望參加的組別',['企業實戰組','創業驗證組','想先探索兩組']],['想研究的問題','試著用一句話描述使用者和現在的困難'],['可投入時段','例如每週二晚上、週六早上，共約 4 小時'],['能帶給團隊的專長或作品','簡述經驗、練習作品或可分享的作品網址'],['後續媒合意願',['尚未決定','願意另行討論','暫無意願']]],
+ ['企業','企業出題單',['公司與負責窗口','可先寫部門與職務'],['要做的決定與公開題目','希望團隊協助釐清什麼問題？'],['工作範圍及資料界線','可用的公開資料、不宜揭露的內容'],['開題、期中與結案時間','依序填入三個預計日期'],['希望收到的成果','例如流程圖、決策報告與驗收條件']],
+ ['業師','業師合作單',['參與方式',['固定帶隊','單次專業顧問','課程講師','企業導師','創業轉介諮詢']],['熟悉的領域','例如產業研究、設計、技轉'],['願意討論的問題','能帶領團隊解決什麼問題？'],['可投入時段及頻率','例如每兩週一次，週三晚上']]
+];
+function sheetText(def,values){
+ return ['Bio Labs ｜ '+def[1]+'（個人草稿，未送出）','',
+  ...values.map((value,i)=>def[i+2][0]+'\n'+(value.trim()||'〔待補〕')+'\n'),
+  '生技青年創業孵化平台 ｜ 第一期試辦籌備中'
+ ].join('\n');
+}
+
+// Keep the download inside the dialog and let a real tap activate the link.
+// Only the user's browser sees the text. CRLF and a UTF-8 BOM support desktop editors.
+function textFile(title, text) {
+ const bytes = ['\uFEFF', text.replace(/\r\n?|\n/g, '\r\n')];
+ return new File(bytes, 'Bio-Labs-'+title+'.txt', {type:'text/plain'});
+}
+function bindDownload(link, title, compose, status) {
+ let file=null, url='', previous=null, used=false;
+ function release() {
+  if(url.startsWith('blob:')){
+   const old=url;
+   if(used)setTimeout(()=>URL.revokeObjectURL(old),60000);
+   else URL.revokeObjectURL(old);
+  }
+  file=previous=null;url='';used=false;
+  link.removeAttribute('href');
+  link.removeAttribute('download');
+ }
+ function update() {
+  const text=compose();
+  if(text===previous)return file;
+  release();
+  link.setAttribute('aria-disabled',String(!text));
+  if(!text)return null;
+  previous=text;
+  file=textFile(title,text);
+  url=URL.createObjectURL(file);
+  link.download=file.name;
+  link.href=url;
+  return file;
+ }
+ link.addEventListener('click',event=>{
+  if(!update()){event.preventDefault();return}
+  used=true;
+  status.textContent='請在瀏覽器的下載項目中查看「'+file.name+'」。若開啟文字預覽，可從裝置的分享選單儲存檔案。';
+ });
+ update();
+ return {release,update};
+}
+
+function start(){
 const $ = (s, root = document) => root.querySelector(s);
 const all = (s, root = document) => [...root.querySelectorAll(s)];
 const ico = name => '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -135,7 +188,13 @@ lazy.observe($('#topics'));
 
 // Private preparation tools. No form values leave this document.
 const dialog=$('#dialog'),body=$('#dialog-body');
+let currentDownload=null;
+function releaseDraft(){
+ currentDownload?.release();
+ currentDownload=null;
+}
 function modal(kicker,title,html,violet=false){
+ releaseDraft();
  dialog.classList.toggle('violet',violet);
  body.innerHTML='<div class="eyebrow">'+kicker+'</div><h2 id="dialog-title" tabindex="-1">'+title+'</h2>'+html;
  if(!dialog.open)dialog.showModal();
@@ -144,7 +203,7 @@ function modal(kicker,title,html,violet=false){
 }
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-dialog.onclose=()=>{body.replaceChildren()};
+dialog.onclose=()=>{if(!dialog.open){releaseDraft();body.replaceChildren()}};
 const goals=[
  ['我想探索生技產業的職務',0,'先選兩種有興趣的職務，訪談從業者，記下他們最近做過的三個決定。把差異整理成一份職務比較表。'],
  ['我想累積能帶去面試的作品',0,'從一個企業問題開始，記錄自己如何找資料、做判斷和採納建議。結案時就能說明你對團隊的具體貢獻。'],
@@ -175,57 +234,123 @@ function score(){
  all('.score-line input').forEach((input,i)=>{input.oninput=()=>{scores[i]=+input.value;input.nextElementSibling.textContent=input.value;grade()}});
  grade();
 }
-const courses=[['生技產業','辨認新藥、醫材與委託服務的分工，畫出產業價值鏈。'],['創新與創業','整理一段真實事件，寫下需求和最想驗證的假設。'],['商業與策略','比較市場和競品，製作註明假設及來源的估算表。'],['技術商業化','釐清可揭露範圍，列出要向技轉單位確認的問題。'],['法規與臨床','從情境案例辨認使用者、支付者與主管機關。'],['財務與投資','估算三個月資源需求，說明經費用途。']];
-const options=[['AI 製藥','從公開案例看技術應用和限制'],['智慧醫療','畫出醫院導入工具的決策流程'],['精準醫療','比較不同角色的需求和付費方式'],['投資人如何讀提案','從匿名提案找出三個投資疑慮'],['醫材設計','測試產品說明的易讀性']];
-const wish=new Set();
-function course(){
- modal('CURRICULUM','課程與選修許願','<p class="copy">十週共約 40 小時。共同活動包含 10 小時核心課、6 小時實作工坊和 4 小時選修，另有約 20 小時自主實作。</p><details><summary>查看六個核心模組</summary>'+courses.map(([k,v])=>note(k,v)).join('')+'</details><h3>你想學什麼？</h3><p class="field-note">最多選三項，下載自己的選修清單。這裡不會送出正式投票。</p><div class="choices" id="wishes"></div><div class="msg" role="status"></div><div class="foot"><button class="btn primary" data-wishfile>下載清單'+ico('download')+'</button></div>');
- $('#wishes').innerHTML=options.map(([k,v],i)=>'<button class="pick" data-pick="'+i+'"><span>'+k+'</span><small>'+v+'</small><b></b></button>').join('');
- showWishes();
+const courses=[
+ ['生技產業','比較新藥、醫材、委託研究（CRO）與委託開發製造（CDMO）各自負責的工作。','畫一張產業價值鏈圖，圈出一個想向企業查證的問題。'],
+ ['創新與創業','用設計思考與第一性原理拆解問題。訪談使用者，找出他想完成的任務（JTBD），再用精實創業方法檢驗假設。','記下一段真實事件，寫出需求與關鍵假設。'],
+ ['商業與策略','估算目標市場、比較競品，辨認誰會採購，以及商業開發可以從哪裡開始。','製作一份註明假設和資料來源的市場估算表。'],
+ ['技術商業化','從研究成果的應用情境討論專利與技術移轉，辨認可以公開的內容。','整理技術限制和待向技轉單位確認的問題。'],
+ ['法規與臨床','從案例分辨臨床需求、產品用途、主管機關與支付者，找出需要諮詢的環節。','畫出利害關係人圖，附上待諮詢事項。'],
+ ['財務與投資','從成本、營收與現金需求出發，理解股權、估值和投資人會問的問題。','試算三個月的資源需求，說明募資或尋求合作的用途。']
+];
+$('.module-list').innerHTML=courses.map(([title,lesson,work],i)=>
+ '<details name="module"'+(i===0?' open':'')+'><summary><span class="code">'+pad(i+1)+'</span>'+title+'</summary><div class="lesson"><p>'+lesson+'</p><p>'+ico('book')+'<b>課後作品</b><span>'+work+'</span></p></div></details>'
+).join('');
+const options=[
+ ['AI 製藥','從公開案例看技術應用和限制'],
+ ['智慧醫療','畫出醫院導入工具的決策流程'],
+ ['精準醫療','比較不同角色的需求和付費方式'],
+ ['投資人如何讀提案','從匿名提案找出三個投資疑慮'],
+ ['醫材設計','測試產品說明是否容易理解']
+];
+const wish=new Set(),wishStatus=$('#wish-message');
+const wishFile=bindDownload($('[data-wishfile]'),'選修清單',()=>wish.size
+ ?'Bio Labs 個人選修清單（未送出）\n\n'+[...wish].map(i=>options[i].join('　')).join('\n')
+ :'',wishStatus);
+$('#wishes').innerHTML=options.map(([title,lesson],i)=>
+ '<button class="pick" data-pick="'+i+'"><span>'+title+'</span><small>'+lesson+'</small><b></b></button>'
+).join('');
+function course(key,jump=false){
+ pressed('[data-course]','course',key);
+ $('#core').hidden=key!=='core';
+ $('#electives').hidden=key!=='electives';
+ $('#courses').classList.toggle('elective',key==='electives');
+ if(jump){
+  $('[data-course="electives"]').focus({preventScroll:true});
+  $('#courses').scrollIntoView({block:'start'});
+ }
 }
 function showWishes(){
- all('.pick').forEach((b,i)=>{const yes=wish.has(i);b.setAttribute('aria-pressed',yes);b.setAttribute('aria-disabled',!yes&&wish.size>=3);$('b',b).textContent=yes?'已選取':'＋ 選取'});
- $('.msg').textContent='已選 '+wish.size+' / 3'+(wish.size===3?'　可取消一項後再選。':'');
- $('[data-wishfile]').disabled=wish.size===0;
+ all('.pick').forEach((b,i)=>{
+  const yes=wish.has(i);
+  b.setAttribute('aria-pressed',yes);
+  b.setAttribute('aria-disabled',!yes&&wish.size>=3);
+  $('b',b).innerHTML=yes?ico('check')+' 已選':'＋ 選取';
+ });
+ $('#wish-count').textContent='已選 '+wish.size+' / 3';
+ wishStatus.textContent=wish.size===3?'已選滿三項，取消一項即可更換。':'';
+ wishFile.update();
 }
-function save(name,text){
- const file=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=file;a.download='Bio-Labs-'+name+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),20000);
+showWishes();
+function workshops(){
+ modal('WORKSHOPS','三次團隊工坊','<p class="copy">第一期規劃六小時實作工坊。兩組都會帶著自己的專案來，和業師一起檢查方向。</p>'+
+ note('01　選題','企業實戰組釐清主管要做的決策與可用資料。創業驗證組找出使用者、付費者和現有替代方案。')+
+ note('02　期中檢討','企業組用一頁摘要比較可能的原因。創業組帶著訪談和反例，說明哪個假設需要改變。')+
+ note('03　成果檢討','企業組提出改善方案，確認成果用途。創業組決定繼續、轉向或結案，列出未來九十天的計畫。')+
+ '<div class="foot">'+action('journey0','企業實戰週程')+action('journey1','創業驗證週程','glass')+'</div>');
 }
-const formDefs=[
- ['學員','學員準備單',['希望參加的組別',['企業實戰組','創業驗證組','想先探索兩組']],['想研究的問題','試著用一句話描述使用者和現在的困難'],['可投入時段','例如每週二晚上、週六早上，共約 4 小時'],['能帶給團隊的專長或作品','簡述經驗、練習作品或可分享的作品網址'],['後續媒合意願',['尚未決定','願意另行討論','暫無意願']]],
- ['企業','企業出題單',['公司與負責窗口','可先寫部門與職務'],['要做的決定與公開題目','希望團隊協助釐清什麼問題？'],['工作範圍及資料界線','可用的公開資料、不宜揭露的內容'],['開題、期中與結案時間','依序填入三個預計日期'],['希望收到的成果','例如流程圖、決策報告與驗收條件']],
- ['業師','業師合作單',['參與方式',['固定帶隊','單次專業顧問','課程講師','企業導師','創業轉介諮詢']],['熟悉的領域','例如產業研究、設計、技轉'],['願意討論的問題','能帶領團隊解決什麼問題？'],['可投入時段及頻率','例如每兩週一次，週三晚上']]
-];
+function team(){
+ modal('OUR TEAM','籌備分工與參與方式','<p class="copy">第一期規劃由五到八位核心成員分工，邀請四位固定業師各帶一隊，另由兩位專家提供諮詢。</p>'+
+ note('召集與治理','確認合作範圍、經費、決策分工與爭議處理方式。')+
+ note('企業與實習','訪談企業、整理專案問題，追蹤企業回饋與實習機會。')+
+ note('課程與業師','依提案安排課程、媒合業師，定期追蹤課後應用。')+
+ note('學員與校友','安排招募、組隊及回訪，邀請校友分享作品、出題或回來帶隊。')+
+ note('平台與成效','管理資料權限，追蹤作品、企業採用情況與團隊後續進展。')+
+ '<div class="foot">'+action('company','企業出題')+action('mentor','參與帶隊','glass')+'</div>');
+}
 const drafts=[{}, {}, {}];
 function plan(role=0,preset=null,topic=''){
  const def=formDefs[role],values=drafts[role];
  if(preset!==null&&role===0)values[0]=labels[preset];
  if(topic)values[1]=topic;
- modal('GET INVOLVED','參與計畫','<p class="copy">第一期正在籌備，尚未開放報名。先選擇身分，帶走一份自己的準備單。</p><div class="switch" role="group" aria-label="參與身分">'+formDefs.map(([r],i)=>'<button data-role="'+i+'" aria-pressed="'+(i===role)+'">'+r+'</button>').join('')+'</div><div id="form-fields">'+def.slice(2).map(([k,type],i)=>{
+ const roles=formDefs.map(([r],i)=>'<button data-role="'+i+'" aria-pressed="'+(i===role)+'">'+r+'</button>').join('');
+ const inputs=def.slice(2).map(([k,type],i)=>{
    const field=Array.isArray(type)?'<select>'+type.map(v=>'<option '+(values[i]===v?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<textarea rows="2" maxlength="800" placeholder="'+type+'">'+esc(values[i]||'')+'</textarea>';
    return '<label>'+k+field+'</label>';
- }).join('')+'</div><p class="field-note">僅在本頁暫存，重新整理即清除。請勿填入未公開研究、病歷或企業機密。</p><div class="foot"><button class="btn primary" data-save>下載'+def[1]+ico('download')+'</button><button class="btn glass" data-copy>複製內容'+ico('copy')+'</button><button class="link" data-clear>清空</button></div><div class="msg" role="status"></div>');
- const fields=all('#form-fields textarea,#form-fields select');
- fields.forEach((el,i)=>el.oninput=()=>{values[i]=el.value;$('.msg').textContent=''});
- const makeText=()=>['Bio Labs ｜ '+def[1]+'（個人草稿，未送出）','',...fields.map((el,i)=>def[i+2][0]+'\n'+(el.value.trim()||'〔待補〕')+'\n'),'生技青年創業孵化平台 ｜ 第一期試辦籌備中'].join('\n');
- const preview=document.createElement('details');
- preview.className='form-export';
- preview.innerHTML='<summary>預覽準備單</summary><textarea readonly aria-label="準備單全文"></textarea>';
- const showPreview=()=>{$('textarea',preview).value=makeText()};
- preview.addEventListener('toggle',showPreview);
- $('#form-fields').addEventListener('input',showPreview);
- body.append(preview);
- $('[data-save]').onclick=()=>{
-  save(def[1],makeText());
-  $('.msg').textContent='已產生文字檔。若瀏覽器未開始下載，也可展開預覽並複製。';
+ }).join('');
+ modal('GET INVOLVED','參與計畫',
+  '<p class="copy">第一期正在籌備，尚未開放報名。先選擇身分，帶走一份自己的準備單。</p>'+
+  '<div class="switch" role="group" aria-label="參與身分">'+roles+'</div><div id="form-fields">'+inputs+'</div>'+
+  '<p class="field-note">僅在本頁暫存，重新整理即清除。請勿填入未公開研究、病歷或企業機密。</p>'+
+  '<div class="foot export-actions"><a class="btn primary" data-save>下載'+def[1]+ico('download')+'</a>'+
+  '<button class="btn glass" data-copy>複製內容'+ico('copy')+'</button><button class="link" data-clear>清空</button></div>'+
+  '<div class="file-help"><span>TXT 文字檔 · UTF-8</span><button class="link" data-share hidden>'+ico('share')+'分享或儲存檔案</button></div>'+
+  '<div id="form-message" class="msg" role="status"></div>'+
+  '<details class="form-export"><summary>預覽準備單</summary><textarea readonly aria-label="準備單全文"></textarea></details>');
+ const fields=all('#form-fields textarea,#form-fields select'),msg=$('#form-message');
+ const makeText=()=>sheetText(def,fields.map(el=>el.value));
+ const preview=$('.form-export'),area=$('textarea',preview);
+ const download=bindDownload($('[data-save]'),def[1],makeText,msg);
+ currentDownload=download;
+ const refresh=()=>{
+  fields.forEach((el,i)=>{values[i]=el.value});
+  area.value=makeText();
+  msg.textContent='';
+  download.update();
+ };
+ $('#form-fields').addEventListener('input',refresh);
+ $('#form-fields').addEventListener('change',refresh);
+ refresh();
+ const share=$('[data-share]');
+ try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[download.update()]}))}catch{share.hidden=true}
+ function manual(text){
+  preview.open=true;
+  area.value=makeText();
+  area.focus();
+  area.select();
+  msg.textContent=text;
+ }
+ share.onclick=async()=>{
+  try{
+   await navigator.share({files:[download.update()],title:'Bio Labs '+def[1]});
+  }catch(err){
+   if(err.name!=='AbortError')manual('目前無法分享檔案，請下載或複製全文。');
+  }
  };
  $('[data-copy]').onclick=async()=>{
-  const msg=$('.msg');
   try{await navigator.clipboard.writeText(makeText());msg.textContent='已複製到剪貼簿。'}
-  catch{const area=document.createElement('textarea');area.readOnly=true;area.value=makeText();msg.replaceChildren('請長按或使用複製快捷鍵。',area);area.select()}
+  catch{manual('請長按文字或使用複製快捷鍵。')}
  };
- $('[data-clear]').onclick=()=>{drafts[role]={};plan(role);$('.msg').textContent='本張準備單已清空。'};
+ $('[data-clear]').onclick=()=>{drafts[role]={};plan(role);$('#form-message').textContent='本張準備單已清空。'};
 }
 function open(which){
  const id=Number(which.slice(-1));
@@ -244,7 +369,8 @@ function open(which){
  else if(which==='company')plan(1);
  else if(which==='mentor')plan(2);
  else if(which==='score')score();
- else if(which==='course')course();
+ else if(which==='workshops')workshops();
+ else if(which==='team')team();
  else if(which==='privacy')modal('PRIVACY','資料使用說明','<p class="copy">選組結果、評分、選修清單與準備單只保留在這次開啟的頁面。關閉或重新整理後就會清除。網站只記住你選擇的動態開關。</p><p class="copy">下載的檔案與複製到剪貼簿的內容由你保管。網站不會代為送件、分享履歷或把填寫內容傳給企業。請只記錄可公開討論的資訊。</p>');
 }
 document.addEventListener('click',e=>{
@@ -258,7 +384,9 @@ document.addEventListener('click',e=>{
  else if('type'in d){filter=d.type;list()}
  else if('retry'in d)loadTopics();
  else if('pick'in d){const i=+d.pick;if(wish.has(i))wish.delete(i);else if(wish.size<3)wish.add(i);showWishes()}
- else if('wishfile'in d)save('選修清單','Bio Labs 個人選修清單（未送出）\n\n'+[...wish].map(i=>options[i].join('　')).join('\n'));
+ else if('course'in d)course(d.course);
+ else if('viewElectives'in d)course('electives',true);
  else if('reset'in d){scores.fill(3);score()}
 });
-})();
+}
+if(typeof document!=='undefined')start();

@@ -4,6 +4,12 @@
 
 繁體中文的十週雙軌計畫介紹站。第一期處於籌備階段，題庫為示例。這個版本不受理正式申請。準備單、課程選擇與構想自評只存在當頁記憶體，訪客可自行下載文字檔。只有動畫偏好會寫入 localStorage。
 
+## 課程、關於與準備單
+
+- [課程](https://biolabs.laoshu.workers.dev/#courses) 提供六個核心模組與趨勢選修。十小時核心課程、六小時雙軌實作工坊、四小時選修組成二十小時共同活動。每人可在本頁選三個主題，下載個人清單。許願保留在當頁，未開放正式投票。
+- [關於](https://biolabs.laoshu.workers.dev/#about) 介紹成立宗旨、發起人、預計分工，以及企業和業師可以參與的方式。
+- 「參與計畫」提供學員、企業、業師三種準備單。下載使用頁面內的原生連結，在瀏覽器產生帶有 UTF-8 BOM 及 CRLF 換行的 TXT 檔。若裝置支援檔案分享，還可從「分享或儲存檔案」開啟系統選單。預覽及複製可獨立使用。
+
 ## 編輯與測試
 
 - 在專案根目錄執行 `python3 -m http.server 8000 --directory public`，開啟 http://localhost:8000。
@@ -11,7 +17,7 @@
 - `public/app.js` 內的 routes、goals、courses 及 formDefs 管理十週任務、選組、課程與準備單。
 - `public/topics.json` 每筆依序為組別編號（企業 0、創業 1）、領域、題目、追問、起步方法、預計作品。
 - `public/site.css` 管理主色、版面、玻璃效果與 CSS 動畫，`public/motion.js` 管理粒子、指標回饋與動態開關。
-- 執行 `npm run check` 驗證語法、錨點和題庫。使用 Node.js 22 或更新版本。可直接預覽 public 目錄。正式部署前，build.mjs 將首頁樣式、標誌與程式放進同一份 HTML，並為兩段腳本產生內容安全政策雜湊。
+- 執行 `npm run check` 驗證語法、錨點、題庫，以及三種準備單的檔名、內容更新、編碼和連結清理。使用 Node.js 22 或更新版本。請以 HTTP 預覽 public 目錄。正式部署前，build.mjs 將首頁樣式、標誌與程式放進同一份 HTML，並為兩段腳本產生內容安全政策雜湊。
 
 ## Cloudflare Workers
 
